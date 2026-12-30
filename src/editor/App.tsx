@@ -26,6 +26,7 @@ export function App() {
   const [tab, setTab] = useState<'object' | 'engine'>('object')
   const [frames, setFrames] = useState<Record<string, Mat>>({})
   const [exporting, setExporting] = useState(false)
+  const [original, setOriginal] = useState(false)
 
   useEffect(() => {
     library.load()
@@ -138,6 +139,7 @@ export function App() {
         e.preventDefault()
         clock.toggle()
       } else if (e.key === 'Home') clock.seek(0)
+      else if (!mod && (e.key === '1' || e.key === '2')) setOriginal(e.key === '2')
       else if (e.key === 'Escape') setSelected(null)
       else if ((e.key === 'Backspace' || e.key === 'Delete') && selected) {
         const h = holder()
@@ -207,7 +209,7 @@ export function App() {
       </aside>
       <main className="center">
         {view ? (
-          <Stage view={view} selected={selected} onSelect={(id) => { setSelected(id); if (id) setTab('object') }} onPlace={onPlace} onDrop={(id, x, y) => place(id, x, y)} />
+          <Stage view={view} original={original} onOriginal={setOriginal} selected={selected} onSelect={(id) => { setSelected(id); if (id) setTab('object') }} onPlace={onPlace} onDrop={(id, x, y) => place(id, x, y)} />
         ) : (
           <div className="empty">{lib.status === 'loading' ? 'Loading the library…' : 'Make a scene with New in the library.'}</div>
         )}

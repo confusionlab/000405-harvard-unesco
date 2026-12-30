@@ -5,6 +5,7 @@
 //   2. blurs them into scene-wide fields,
 //   3. paints the scene with one brush, light and palette read from those fields,
 //   4. finishes with broken edges, pigment grading, canvas grain and glow.
+// It can also show the original instead: the marks as they arrive, flat and unpainted.
 import * as T from 'three'
 import { stride } from '../marks/brush.ts'
 import { settings as fill, type Settings } from '../fields.ts'
@@ -81,6 +82,7 @@ interface ItemMesh {
   version: number
   geometry: T.InstancedBufferGeometry
   source: T.Mesh
+  flat: T.Mesh
   paint: T.Mesh
   pick: T.Mesh
 }
@@ -127,6 +129,7 @@ export class PaintEngine {
     uPick: u(0),
   }
   private sourceMaterial = raw(S.sourceVertex, S.sourceFragment, { ...this.shared, ...this.itemUniforms })
+  private flatMaterial = raw(S.sourceVertex, S.flatFragment, { ...this.shared, ...this.itemUniforms })
   private pickMaterial = raw(S.sourceVertex, S.pickFragment, { ...this.shared, ...this.itemUniforms }, false)
   private markMaterial = raw(S.markVertex, S.markFragment, { ...this.shared, ...this.itemUniforms })
   private down = raw(S.quadVertex, S.downFragment, { tSrc: u(null), uTexel: u(new T.Vector2()), uChroma: u(0) }, false)
@@ -175,6 +178,8 @@ export class PaintEngine {
     { tSrc: u(null as T.Texture | null), uMode: u(0) },
     false,
   )
+  // Show the marks as the objects give them, before any of the engine's own work.
+  original = false
   // Show one of the engine's own buffers instead of the painting, for checking its work.
   debug: '' | 'all' | 'static' | 'aux' | 'ambient' | 'moving' | 'glow' | 'paint' = ''
   private settings: Settings = fill(engineSections)
@@ -292,6 +297,7 @@ export class PaintEngine {
         version: item.version,
         geometry: g,
         source: make(this.sourceMaterial),
+        flat: make(this.flatMaterial),
         paint: make(this.markMaterial),
         pick: make(this.pickMaterial),
       }
@@ -312,6 +318,11 @@ export class PaintEngine {
     iu.uMoving.value = item.moving ? 1 : 0
     iu.uPick.value = pick
     material.uniformsNeedUpdate = true
+  }
+  private clearTo(background: number | null) {
+    if (background === null) this.gpu.setClearColor(0, 0)
+    else this.gpu.setClearColor(new T.Color().setHex(background, T.LinearSRGBColorSpace), 1)
+    this.gpu.clear()
   }
   private draw(mesh: T.Object3D, to: T.WebGLRenderTarget | null) {
     this.gpu.setRenderTarget(to)
@@ -339,6 +350,16 @@ export class PaintEngine {
     this.sync(frame.items)
     const visible = frame.items.filter((i) => i.opacity > 0 && i.count > 0)
     this.marks = visible.reduce((s, i) => s + i.count, 0)
+    if (this.original) {
+      g.setRenderTarget(null)
+      g.setSize(pixelWidth, pixelHeight, false)
+      this.clearTo(frame.background)
+      for (const item of visible) {
+        this.setItem(item, this.flatMaterial)
+        this.draw(this.items.get(item.id)!.flat, null)
+      }
+      return
+    }
     // 1. Source.
     g.setRenderTarget(this.source)
     g.setClearColor(0, 0)
@@ -376,9 +397,7 @@ export class PaintEngine {
     // 3. Paint.
     if (this.paintTarget.width !== pixelWidth || this.paintTarget.height !== pixelHeight) this.paintTarget.setSize(pixelWidth, pixelHeight)
     g.setRenderTarget(this.paintTarget)
-    if (frame.background === null) g.setClearColor(0, 0)
-    else g.setClearColor(new T.Color().setHex(frame.background, T.LinearSRGBColorSpace), 1)
-    g.clear()
+    this.clearTo(frame.background)
     for (const lattice of [this.under, this.over]) {
       const lu = (lattice.material as T.RawShaderMaterial).uniforms
       lu.tStatic.value = still
@@ -455,7 +474,7 @@ export class PaintEngine {
     this.items.clear()
     for (const t of [this.source, this.temp, this.paintTarget, this.pickTarget, ...Object.values(this.small), ...Object.values(this.blurred)])
       t.dispose()
-    for (const m of [this.sourceMaterial, this.pickMaterial, this.markMaterial, this.down, this.movingPass, this.blur])
+    for (const m of [this.sourceMaterial, this.flatMaterial, this.pickMaterial, this.markMaterial, this.down, this.movingPass, this.blur])
       m.dispose()
     ;(this.under.material as T.Material).dispose()
     ;(this.over.material as T.Material).dispose()

@@ -56,6 +56,7 @@ const engine = new PaintEngine(canvas, { preserve: true })
 const s = settings(engineSections)
 if (q.get('react') === '0') s.mods.react = false
 engine.setSettings(s)
+engine.original = q.get('look') === 'original'
 engine.debug = (q.get('debug') ?? '') as never
 const motion = settings(motionSections)
 const t0 = performance.now()

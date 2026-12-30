@@ -1,8 +1,9 @@
-// Two engine checks on the probe scene.
+// Three engine checks on the probe scene.
 // 1. Moves the cottage with the engine's reaction on and off and measures how
 //    much paint changes outside the cottage itself.
 // 2. Paints two frames 1/30 s apart with the flock flying and measures how much
 //    the still parts of the picture change.
+// 3. Shows the original, before painting: the engine's settings must not touch it.
 // Usage: node test/browser/engine-check.mjs <out dir>
 import { chromium } from 'playwright'
 import { execFileSync } from 'node:child_process'
@@ -61,4 +62,14 @@ const region = (x0, y0, x1, y1) => {
 console.log('still sky, top left (0-500, 0-200):', region(0, 0, 500, 200))
 console.log('still house and hills (230-520, 240-420):', region(230, 240, 520, 420))
 console.log('whole picture, flock and wind included:', region(0, 0, W, H))
+
+const flat = await shot('original-380', 'look=original&x=380'), flatOff = await shot('original-380-off', 'look=original&react=0&x=380')
+const flatB = await shot('original-620', 'look=original&x=620')
+let touched = 0, stray = 0
+for (let i = 0; i < W * H; i++) {
+  touched += d(flat, flatOff, i) > 0
+  if (!grown[i]) stray += d(flat, flatB, i) > 0
+}
+console.log('original changed by the engine settings:', pct(touched, W * H))
+console.log('original changed outside the moved cottage:', pct(stray, outside))
 await browser.close()

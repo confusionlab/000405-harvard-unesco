@@ -500,6 +500,13 @@ header {
   color: #ff9a7a;
 }
 
+.views {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 /* ---------- Timeline ---------- */
 .timeline {
   height: var(--timeline);

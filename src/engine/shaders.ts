@@ -96,6 +96,20 @@ void main(){
   oAux=vec4(vOrient*a*(1.-uMoving),vRelief*a,a);
   oGlow=vec4(rgb*vEmit*a,a);
 }`
+// The same flat shapes straight to the screen, before any painting. Small marks get
+// an edge at least a pixel wide so they stay smooth.
+export const flatFragment = header + common + /* glsl */ `
+in vec2 vUV;
+in vec4 vColor;
+in float vTip;
+uniform float uOpacity;
+out vec4 o;
+void main(){
+  float d=tipDistance(vUV,vTip);
+  float a=vColor.a*uOpacity*(1.-smoothstep(min(.84,1.02-1.5*fwidth(d)),1.02,d));
+  if(a<.004)discard;
+  o=vec4(vColor.rgb*a,a);
+}`
 export const pickFragment = header + common + /* glsl */ `
 in vec2 vUV;
 in vec4 vColor;

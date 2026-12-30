@@ -13,6 +13,9 @@ export const stats = { evaluate: 0, render: 0, marks: 0, frames: 0, items: 0 }
 
 interface Props {
   view: View
+  // Show the objects' own marks instead of the painting.
+  original: boolean
+  onOriginal: (on: boolean) => void
   selected: string | null
   onSelect: (id: string | null) => void
   onPlace: (id: string, at: Partial<Placement>, phase: 'move' | 'end') => void
@@ -20,7 +23,7 @@ interface Props {
 }
 type Drag = { id: string; mode: 'move' | 'scale'; start: [number, number]; at: Placement; center: [number, number]; moved: boolean }
 
-export function Stage({ view, selected, onSelect, onPlace, onDrop }: Props) {
+export function Stage({ view, original, onOriginal, selected, onSelect, onPlace, onDrop }: Props) {
   const lib = useLibrary()
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -31,20 +34,21 @@ export function Stage({ view, selected, onSelect, onPlace, onDrop }: Props) {
   const [size, setSize] = useState({ w: 0, h: 0, left: 0, top: 0 })
   const [rects, setRects] = useState<{ id: string; x: number; y: number; w: number; h: number }[]>([])
   const [error, setError] = useState<string | null>(null)
-  const latest = useRef({ view, size })
-  latest.current = { view, size }
+  const latest = useRef({ view, size, original })
+  latest.current = { view, size, original }
   const raf = useRef(0)
 
-  // Fit the paper inside the panel.
+  // Fit the paper inside the panel, below the view switch.
   useLayoutEffect(() => {
     const el = box.current!
     const fit = () => {
       const r = el.getBoundingClientRect()
-      const pad = 28
-      const s = Math.min((r.width - pad * 2) / view.width, (r.height - pad * 2) / view.height)
+      const pad = 28,
+        head = 50
+      const s = Math.min((r.width - pad * 2) / view.width, (r.height - pad - head) / view.height)
       const w = Math.max(10, Math.floor(view.width * s)),
         h = Math.max(10, Math.floor(view.height * s))
-      setSize({ w, h, left: Math.floor((r.width - w) / 2), top: Math.floor((r.height - h) / 2) })
+      setSize({ w, h, left: Math.floor((r.width - w) / 2), top: Math.floor(Math.max(head, (r.height - h) / 2)) })
     }
     fit()
     const ro = new ResizeObserver(fit)
@@ -67,7 +71,7 @@ export function Stage({ view, selected, onSelect, onPlace, onDrop }: Props) {
   const render = () => {
     raf.current = 0
     const e = engine.current
-    const { view, size } = latest.current
+    const { view, size, original } = latest.current
     if (!e || !size.w) return
     const t0 = performance.now()
     const assets = library.assetMap()
@@ -83,6 +87,7 @@ export function Stage({ view, selected, onSelect, onPlace, onDrop }: Props) {
       pw = Math.round(pw * k)
       ph = Math.round(ph * k)
     }
+    e.original = original
     e.render(frame, pw, ph)
     const t2 = performance.now()
     items.current = list
@@ -102,7 +107,7 @@ export function Stage({ view, selected, onSelect, onPlace, onDrop }: Props) {
   const request = () => {
     if (!raf.current) raf.current = requestAnimationFrame(render)
   }
-  useEffect(request, [lib.version, view, size, selected])
+  useEffect(request, [lib.version, view, size, selected, original])
   useEffect(() => clock.subscribe(request), [])
 
   const toPaper = (e: { clientX: number; clientY: number }): [number, number] => {
@@ -199,6 +204,14 @@ export function Stage({ view, selected, onSelect, onPlace, onDrop }: Props) {
             </g>
           )}
         </svg>
+      </div>
+      <div className="segmented views" role="group" aria-label="View">
+        <button className={original ? '' : 'on'} aria-pressed={!original} title="The scene as the painting engine paints it (1)" onClick={() => onOriginal(false)}>
+          Painted
+        </button>
+        <button className={original ? 'on' : ''} aria-pressed={original} title="The objects as they are, before the painting engine (2)" onClick={() => onOriginal(true)}>
+          Original
+        </button>
       </div>
       {error && <div className="stage-error">{error}</div>}
     </div>
