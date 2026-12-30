@@ -1,96 +1,19 @@
-// The left panel: the layers of what is open, and the library of everything made.
+// The left panel: the library of everything made.
 import { useMemo, useRef, useState } from 'react'
-import { ChevronDown, Eye, EyeOff, Film, Grid3x3, Plus, Search, Shapes, Sprout } from 'lucide-react'
+import { ChevronDown, Film, Plus, Search, Shapes } from 'lucide-react'
 import { kinds } from '../objects/index.ts'
 import { topicName, topics } from '../objects/topics.ts'
 import { settings } from '../fields.ts'
-import { newGroup, newScene, newSpread, uniqueId, whereUsed } from '../scene/model.ts'
-import type { Asset, Child, Scene } from '../scene/types.ts'
-import { addChild, moveChild, updateChild, type Holder } from './edit.ts'
+import { newGroup, newScene, uniqueId, whereUsed } from '../scene/model.ts'
+import type { Asset, Scene } from '../scene/types.ts'
 import { library, useLibrary } from './library.ts'
 import { useThumb } from './thumbs.ts'
 import type { View } from './frame.ts'
 
 interface Props {
   view: View | null
-  selected: string | null
-  select: (id: string | null) => void
   open: (type: 'assets' | 'scenes', id: string) => void
   place: (asset: string) => void
-}
-
-export function Layers({ view, selected, select }: Props) {
-  const lib = useLibrary()
-  const dragging = useRef<string | null>(null)
-  const [over, setOver] = useState<number | null>(null)
-  if (!view) return null
-  const holder: Holder | undefined = view.type === 'scenes' ? lib.get('scenes', view.id) : lib.get('assets', view.id)
-  if (!holder) return null
-  if (view.type === 'assets' && holder && (holder as Asset).kind !== 'group') return null
-  const list = [...holder.children].reverse()
-  const name = (c: Child) => c.name ?? (c.type === 'place' ? (lib.get('assets', c.asset)?.name ?? 'Missing') : 'Spread')
-  const change = (next: Holder) => library.change(view.type, view.id, next)
-  return (
-    <section className="layers">
-      <div className="panel-title">
-        <span>Layers</span>
-        <button
-          className="icon small"
-          title="Add a spread: assets placed automatically by count, spacing and mix"
-          aria-label="Add a spread"
-          onClick={() => {
-            const s = newSpread([], { x: 0, y: view.type === 'scenes' ? 560 : -100 })
-            change(addChild(holder, s))
-            select(s.id)
-          }}
-        >
-          <Sprout />
-        </button>
-      </div>
-      <div className="layer-list scroll">
-        {!list.length && <div className="hint">Drag assets here from the library below, or onto the picture.</div>}
-        {list.map((c, i) => (
-          <div
-            key={c.id}
-            className={'layer' + (c.id === selected ? ' on' : '') + (c.hidden ? ' hidden' : '') + (over === i ? ' drop' : '')}
-            draggable
-            onDragStart={(e) => {
-              dragging.current = c.id
-              e.dataTransfer.effectAllowed = 'move'
-            }}
-            onDragOver={(e) => {
-              if (dragging.current) {
-                e.preventDefault()
-                setOver(i)
-              }
-            }}
-            onDragLeave={() => setOver(null)}
-            onDrop={(e) => {
-              e.preventDefault()
-              setOver(null)
-              const id = dragging.current
-              dragging.current = null
-              if (id && id !== c.id) change(moveChild(holder, id, holder.children.length - 1 - i))
-            }}
-            onClick={() => select(c.id)}
-          >
-            <span className="layer-icon">{c.type === 'spread' ? <Grid3x3 /> : <Shapes />}</span>
-            <span className="layer-name">{name(c)}</span>
-            <button
-              className="icon small"
-              aria-label={(c.hidden ? 'Show ' : 'Hide ') + name(c)}
-              onClick={(e) => {
-                e.stopPropagation()
-                change(updateChild(holder, c.id, (x) => ({ ...x, hidden: !x.hidden })))
-              }}
-            >
-              {c.hidden ? <EyeOff /> : <Eye />}
-            </button>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
 }
 
 function Card({ type, doc, active, onOpen, onPlace }: { type: 'assets' | 'scenes'; doc: Asset | Scene; active: boolean; onOpen: () => void; onPlace?: () => void }) {

@@ -8,7 +8,8 @@ import { addChild, findTrack, removeChildren, setTrackKey, updateChild, type Hol
 import { ExportDialog } from './Export.tsx'
 import { assetView, frameAsset, sceneView, type View } from './frame.ts'
 import { Inspector } from './Inspector.tsx'
-import { Layers, Library } from './Library.tsx'
+import { Layers } from './Layers.tsx'
+import { Library } from './Library.tsx'
 import { library, useLibrary } from './library.ts'
 import { Stage } from './Stage.tsx'
 import { Timeline } from './Timeline.tsx'
@@ -204,8 +205,7 @@ export function App() {
         )}
       </header>
       <aside className="left">
-        <Layers view={view} selected={selected} select={setSelected} open={go} place={place} />
-        <Library view={view} selected={selected} select={setSelected} open={go} place={(id) => place(id)} />
+        <Library view={view} open={go} place={(id) => place(id)} />
       </aside>
       <main className="center">
         {view ? (
@@ -215,7 +215,10 @@ export function App() {
         )}
         {view && <Timeline view={view} select={setSelected} />}
       </main>
-      {view ? <Inspector view={view} selected={selected} tab={tab} setTab={setTab} open={go} select={setSelected} /> : <aside className="inspector" />}
+      <aside className="right">
+        <Layers view={view} selected={selected} select={setSelected} />
+        {view && <Inspector view={view} selected={selected} tab={tab} setTab={setTab} open={go} select={setSelected} />}
+      </aside>
       {notice && <div className="toast">{notice}</div>}
       {exporting && scene && <ExportDialog scene={scene} close={() => setExporting(false)} />}
     </div>

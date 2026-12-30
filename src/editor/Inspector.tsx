@@ -134,7 +134,7 @@ function Text({ value, set, label }: { value: string; set: (v: string) => void; 
 export function Inspector({ view, selected, tab, setTab, open, select }: Props) {
   useLibrary()
   return (
-    <aside className="inspector">
+    <section className="inspector">
       <div className="tabs" role="tablist">
         <button role="tab" aria-selected={tab === 'object'} className={tab === 'object' ? 'on' : ''} onClick={() => setTab('object')}>
           {selected ? 'Selection' : view.type === 'scenes' ? 'Scene' : 'Object'}
@@ -146,7 +146,7 @@ export function Inspector({ view, selected, tab, setTab, open, select }: Props) 
       <div className="inspector-body scroll">
         {tab === 'engine' ? <EnginePanel view={view} /> : <ObjectPanel view={view} selected={selected} open={open} select={select} />}
       </div>
-    </aside>
+    </section>
   )
 }
 

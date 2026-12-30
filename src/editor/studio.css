@@ -203,12 +203,18 @@ header {
     transform: rotate(360deg);
   }
 }
-.left {
+.left,
+.right {
   display: flex;
   flex-direction: column;
   min-height: 0;
   background: var(--panel);
+}
+.left {
   border-right: 1px solid var(--border);
+}
+.right {
+  border-left: 1px solid var(--border);
 }
 .center {
   display: flex;
@@ -655,8 +661,7 @@ header {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background: var(--panel);
-  border-left: 1px solid var(--border);
+  flex: 1;
 }
 .tabs {
   display: flex;
