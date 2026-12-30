@@ -10,7 +10,7 @@ Open <http://mac-studio.tail082770.ts.net:63232/> from the Mac Studio or any dev
 ### Using it
 
 - **Library** (left). Assets and scenes by category. Click to open. Drag an asset onto the picture or double-click it to place it in the open scene or object. Use **New** to make a scene or an object. Each card counts the places that use it and names them on hover. Search matches name, category, kind or topic.
-- **Picture** (middle). Click a mark to select its object, drag to move it, and Delete removes it. ⌘D duplicates and ⌘Z/⇧⌘Z undo and redo. The switch above it shows the scene **Painted** (1) or **Original** (2): the objects' own flat shapes and colors, before the painting engine. Play and Export always give the painting.
+- **Picture** (middle). Click a mark to select its object, drag to move it, and Delete removes it. ⌘D duplicates and ⌘Z/⇧⌘Z undo and redo. The switch above it shows the scene **Painted** (1) or **Original** (2): the objects' own flat shapes and colors, before the painting engine. Pinch, or hold ⌘ and scroll, to zoom up to 1600% where the pointer is; the buttons at the top right and the + and − keys zoom too. Scroll or drag with the middle button to move around, and press 0 to see the whole picture again. The part you zoom into is painted again at full sharpness. Play and Export always give the whole painting.
 - **Inspector** (right). The **Selection** tab holds the selected child's place, its params and the changes made only here. A dot marks a local change; click it to follow the original again. **Save changes to the original** applies them everywhere. **Make a new asset** makes an independent copy. **Scene** and **Object** hold the open document's own settings. **Painting engine** holds the engine's settings for every scene, or this scene's changes on top of them.
 - **Assets inside assets.** An object can hold placed children and spreads. A spread scatters a mix of assets by count, spacing and clumping. A change to an asset shows everywhere it is used, and the inspector lists those places before you change it. Local changes survive.
 - **Timeline** (bottom). Each param has a key button. A key records the value at the playhead, and a param with two keys is animated. Drag keys to move them, pick an easing, and press Delete to remove the selected key. The **Time** section sets the length, frame rate and whether the scene loops or plays once.
@@ -57,7 +57,7 @@ Use Node 26 or later, which runs the TypeScript directly.
 ```sh
 npm ci
 npm start          # the editor on port 63232: Tailscale address and 127.0.0.1
-npm test           # model, topics and engine-boundary tests
+npm test           # model, topics, zoom and engine-boundary tests
 npm run check      # type checks and a bundle build
 npm run seed       # add missing built-in documents to library/
 ```
@@ -67,7 +67,7 @@ These browser checks run against a running editor. They use the installed Chrome
 ```sh
 EDITOR=http://mac-studio.tail082770.ts.net:63232 node test/browser/criteria.mjs <dir>  # the Spec's success criteria, undone afterwards
 node test/browser/export-check.mjs <dir>   # exports through the dialog and compares video with playback
-node test/browser/engine-check.mjs <dir>   # reaction around a moved object, calm strokes, and the untouched original
+node test/browser/engine-check.mjs <dir>   # reaction around a moved object, calm strokes, the untouched original, and zoomed parts
 ```
 
 The export check leaves its files on the NAS in `Main/Exports/Golden angle` and `Main/Exports/Export check`.

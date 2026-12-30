@@ -31,6 +31,14 @@ export interface PaintFrame {
   wind?: { strength: number; gusts: number; wave: number }
 }
 
+// Part of the paper, in paper units.
+export interface Crop {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
 const u = <V>(value: V) => ({ value })
 const color = (hex: number) => new T.Vector3(((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255)
 const premultiplied = {
@@ -101,6 +109,7 @@ export class PaintEngine {
   private pickTarget = target(2, 2, { type: T.UnsignedByteType, minFilter: T.NearestFilter, magFilter: T.NearestFilter })
   private shared = {
     uPaper: u(new T.Vector2(1500, 1000)),
+    uWindow: u(new T.Vector4(0, 0, 1500, 1000)),
     uWind: u(new T.Vector4()),
     tAmb: u(null as T.Texture | null),
     tAux: u(null as T.Texture | null),
@@ -161,6 +170,8 @@ export class PaintEngine {
         tFibers: u(this.fibers),
         tGlow: u(null),
         uPaper: u(new T.Vector2()),
+        uShown: u(new T.Vector4(0, 0, 1, 1)),
+        uPainted: u(new T.Vector4(0, 0, 1, 1)),
         uDistortion: u(new T.Vector2()),
         uLinen: u(new T.Vector2()),
         uGrade: u(new T.Vector3(1, 1, 0)),
@@ -180,6 +191,9 @@ export class PaintEngine {
   )
   // Show the marks as the objects give them, before any of the engine's own work.
   original = false
+  // Show only this part of the paper. The whole scene is still worked out first, so the
+  // part looks the same as it does in the full picture, only finer.
+  crop: Crop | null = null
   // Show one of the engine's own buffers instead of the painting, for checking its work.
   debug: '' | 'all' | 'static' | 'aux' | 'ambient' | 'moving' | 'glow' | 'paint' = ''
   private settings: Settings = fill(engineSections)
@@ -319,6 +333,10 @@ export class PaintEngine {
     iu.uPick.value = pick
     material.uniformsNeedUpdate = true
   }
+  // Draw this part of the paper into whatever is painted next.
+  private aim(part: Crop) {
+    this.shared.uWindow.value.set(part.x, part.y, part.w, part.h)
+  }
   private clearTo(background: number | null) {
     if (background === null) this.gpu.setClearColor(0, 0)
     else this.gpu.setClearColor(new T.Color().setHex(background, T.LinearSRGBColorSpace), 1)
@@ -350,10 +368,13 @@ export class PaintEngine {
     this.sync(frame.items)
     const visible = frame.items.filter((i) => i.opacity > 0 && i.count > 0)
     this.marks = visible.reduce((s, i) => s + i.count, 0)
+    const paper: Crop = { x: 0, y: 0, w: frame.width, h: frame.height }
+    const shown = this.crop ?? paper
     if (this.original) {
       g.setRenderTarget(null)
       g.setSize(pixelWidth, pixelHeight, false)
       this.clearTo(frame.background)
+      this.aim(shown)
       for (const item of visible) {
         this.setItem(item, this.flatMaterial)
         this.draw(this.items.get(item.id)!.flat, null)
@@ -361,6 +382,7 @@ export class PaintEngine {
       return
     }
     // 1. Source.
+    this.aim(paper)
     g.setRenderTarget(this.source)
     g.setClearColor(0, 0)
     g.clear()
@@ -395,7 +417,11 @@ export class PaintEngine {
     this.shared.tAux.value = this.blurred.aux.texture
     this.shared.tMove.value = this.blurred.move.texture
     // 3. Paint.
-    if (this.paintTarget.width !== pixelWidth || this.paintTarget.height !== pixelHeight) this.paintTarget.setSize(pixelWidth, pixelHeight)
+    const painted = this.crop ? this.withMargin(this.crop, frame, pixelWidth / shown.w) : paper
+    const paintWidth = Math.round((pixelWidth * painted.w) / shown.w),
+      paintHeight = Math.round((pixelHeight * painted.h) / shown.h)
+    if (this.paintTarget.width !== paintWidth || this.paintTarget.height !== paintHeight) this.paintTarget.setSize(paintWidth, paintHeight)
+    this.aim(painted)
     g.setRenderTarget(this.paintTarget)
     this.clearTo(frame.background)
     for (const lattice of [this.under, this.over]) {
@@ -415,6 +441,8 @@ export class PaintEngine {
     // 4. Finish onto the canvas.
     const fu = (this.finish.material as T.RawShaderMaterial).uniforms
     fu.tGlow.value = this.blurred.glow.texture
+    for (const [uniform, part] of [[fu.uShown, shown], [fu.uPainted, painted]] as const)
+      uniform.value.set(part.x / frame.width, 1 - (part.y + part.h) / frame.height, part.w / frame.width, part.h / frame.height)
     ;(this.finish.material as T.RawShaderMaterial).uniformsNeedUpdate = true
     g.setRenderTarget(null)
     g.setSize(pixelWidth, pixelHeight, false)
@@ -440,14 +468,25 @@ export class PaintEngine {
     }
     g.render(this.finish, this.camera)
   }
+  // Broken edges reach a little past the part shown, so paint that much more of the paper,
+  // in whole pixels so that nothing blurs.
+  private withMargin(part: Crop, frame: PaintFrame, scale: number): Crop {
+    const { p, mods } = this.settings
+    const margin = Math.ceil((mods.edge ? p.warp * 2 + 1 : 1) * scale) / scale
+    const x = Math.max(0, part.x - margin),
+      y = Math.max(0, part.y - margin)
+    return { x, y, w: Math.min(frame.width, part.x + part.w + margin) - x, h: Math.min(frame.height, part.y + part.h + margin) - y }
+  }
   // Which item shows at a point on the paper, front first.
   pick(frame: PaintFrame, x: number, y: number): string | null {
     const g = this.gpu,
       t = this.pickTarget
     this.sizeTargets(frame.width, frame.height)
     this.sync(frame.items)
-    const ix = Math.floor((x / frame.width) * t.width),
-      iy = Math.floor((1 - y / frame.height) * t.height)
+    const part = this.crop ?? { x: 0, y: 0, w: frame.width, h: frame.height }
+    this.aim(part)
+    const ix = Math.floor(((x - part.x) / part.w) * t.width),
+      iy = Math.floor((1 - (y - part.y) / part.h) * t.height)
     if (ix < 0 || iy < 0 || ix >= t.width || iy >= t.height) return null
     const pixel = new Uint8Array(4)
     t.scissor.set(ix, iy, 1, 1)

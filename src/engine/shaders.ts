@@ -7,8 +7,10 @@ precision highp sampler2D;
 `
 const common = /* glsl */ `
 uniform vec2 uPaper;
+// The part of the paper being drawn: x, y, width, height.
+uniform vec4 uWindow;
 vec2 paperUv(vec2 p){return vec2(p.x/uPaper.x,1.-p.y/uPaper.y);}
-vec4 clipOf(vec2 p){return vec4(p.x/uPaper.x*2.-1.,1.-p.y/uPaper.y*2.,0.,1.);}
+vec4 clipOf(vec2 p){vec2 q=(p-uWindow.xy)/uWindow.zw;return vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);}
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
 vec3 unpack(float c){return vec3(floor(c/65536.),mod(floor(c/256.),256.),mod(c,256.))/255.;}
 float tipDistance(vec2 st,float tip){
@@ -390,16 +392,19 @@ export const finishFragment = header + /* glsl */ `
 in vec2 vUv;
 uniform sampler2D tPaint,tFibers,tGlow;
 uniform vec2 uPaper,uDistortion,uLinen;
+// The part shown and the part painted, as fractions of the paper with y up.
+uniform vec4 uShown,uPainted;
 uniform vec3 uGrade;
 uniform float uGlow;
 out vec4 o;
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
 void main(){
-  vec2 px=vUv*uPaper;
+  vec2 at=uShown.xy+vUv*uShown.zw;
+  vec2 px=at*uPaper;
   vec2 f=px/max(.1,uDistortion.y);
-  vec2 uv=vUv+uDistortion.x*((texture(tFibers,f/256.).rg-.5)*1.35+
+  vec2 uv=at+uDistortion.x*((texture(tFibers,f/256.).rg-.5)*1.35+
       (texture(tFibers,f/777.).gb-.5)*1.8+(texture(tFibers,f/90.).rg-.5)*.85)/uPaper;
-  vec4 pixel=texture(tPaint,uv);
+  vec4 pixel=texture(tPaint,(uv-uPainted.xy)/uPainted.zw);
   vec3 col=pixel.rgb/max(pixel.a,1./255.);
   float l=luma(col);
   col=mix(vec3(l),col,uGrade.x);
@@ -411,7 +416,7 @@ void main(){
   float chalk=(grain.r*.32+speck.b*.14+relief*.07);
   col+=uLinen.x*(chalk*(.76+col*.3)+grain.gbr*.066);
   col=mix(col,vec3(.99,.93,.75),uLinen.x*.46*smoothstep(.47,.73,grain.b+speck.g));
-  vec4 g=texture(tGlow,vUv);
+  vec4 g=texture(tGlow,at);
   vec3 glow=g.rgb*uGlow;
   col=clamp(col,0.,1.);
   col=col+glow*(1.-col);

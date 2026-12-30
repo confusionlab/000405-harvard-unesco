@@ -58,11 +58,16 @@ if (q.get('react') === '0') s.mods.react = false
 engine.setSettings(s)
 engine.original = q.get('look') === 'original'
 engine.debug = (q.get('debug') ?? '') as never
+// ?size=3 paints three pixels to a paper unit; ?crop=x,y,w,h paints only that part.
+const size = Number(q.get('size') ?? 1)
+const [cx, cy, cw, ch] = (q.get('crop') ?? '').split(',').map(Number)
+if (ch) engine.crop = { x: cx, y: cy, w: cw, h: ch }
 const motion = settings(motionSections)
 const t0 = performance.now()
 const { items } = ev.evaluate(kids, assets, { time, duration: 12, loop: true, seed: 2841, width: 1500, height: 1000, tracks: [] })
 const t1 = performance.now()
-engine.render({ width: 1500, height: 1000, background: 0xf3ead6, items, time, duration: 12, wind: { strength: motion.p.strength, gusts: 5, wave: 270 } }, 1500, 1000)
+engine.render({ width: 1500, height: 1000, background: 0xf3ead6, items, time, duration: 12, wind: { strength: motion.p.strength, gusts: 5, wave: 270 } }, (ch ? cw : 1500) * size, (ch ? ch : 1000) * size)
 const t2 = performance.now()
-;(window as any).dbg = { engine, items };(window as any).probe = { evaluate: t1 - t0, render: t2 - t1, marks: engine.marks, error: null }
+;(window as any).dbg = { engine, items }
+;(window as any).probe = { evaluate: t1 - t0, render: t2 - t1, marks: engine.marks, error: null }
 document.title = 'ready'

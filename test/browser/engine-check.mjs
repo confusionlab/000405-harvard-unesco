@@ -1,13 +1,15 @@
-// Three engine checks on the probe scene.
+// Four engine checks on the probe scene.
 // 1. Moves the cottage with the engine's reaction on and off and measures how
 //    much paint changes outside the cottage itself.
 // 2. Paints two frames 1/30 s apart with the flock flying and measures how much
 //    the still parts of the picture change.
 // 3. Shows the original, before painting: the engine's settings must not touch it.
+// 4. Paints one part of the scene at three times the size, as zooming in does, and
+//    compares it with the same part of the whole scene painted at that size.
 // Usage: node test/browser/engine-check.mjs <out dir>
 import { chromium } from 'playwright'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createRequire } from 'node:module'
 const base = process.env.EDITOR ?? 'http://127.0.0.1:63232'
@@ -72,4 +74,25 @@ for (let i = 0; i < W * H; i++) {
 }
 console.log('original changed by the engine settings:', pct(touched, W * H))
 console.log('original changed outside the moved cottage:', pct(stray, outside))
+
+const crop = [420, 260, 500, 320], size = 3
+const pixels = async (q, [x, y, w, h]) => {
+  await page.goto(`${base}/probe.html?size=${size}&${q}`)
+  await page.waitForFunction(() => document.title === 'ready', null, { timeout: 60000 })
+  const url = await page.evaluate(([x, y, w, h]) => {
+    const c = Object.assign(document.createElement('canvas'), { width: w, height: h })
+    c.getContext('2d').drawImage(document.querySelector('canvas'), -x, -y)
+    return c.toDataURL('image/png')
+  }, [x, y, w, h])
+  const file = join(out, `zoom-${q.includes('crop') ? 'part' : 'whole'}${q.includes('original') ? '-original' : ''}.png`)
+  writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'))
+  return execFileSync(ffmpeg, ['-v', 'error', '-i', file, '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], { maxBuffer: 1 << 28 })
+}
+for (const look of ['painted', 'original']) {
+  const all = await pixels(`look=${look}`, crop.map((v) => v * size))
+  const part = await pixels(`look=${look}&crop=${crop}`, [0, 0, crop[2] * size, crop[3] * size])
+  let off = 0
+  for (let i = 0; i < all.length; i++) off += d(all, part, i) > 12
+  console.log(`zoomed in, ${look}: differs from the same part of the whole:`, pct(off, all.length))
+}
 await browser.close()
