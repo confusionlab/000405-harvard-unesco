@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "id": "golden-orchard",
+  "name": "Golden Orchard",
+  "aspect": 1.5,
+  "background": 15985366,
+  "duration": 12,
+  "fps": 30,
+  "loop": true,
+  "seed": 3176,
+  "engine": {
+    "p": {
+      "tiles": 87,
+      "outline": 64,
+      "metal": 49,
+      "foil": 16763730,
+      "grain": 20,
+      "warp": 0.78
+    },
+    "mods": {
+      "mosaic": true
+    }
+  },
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "go-sky",
+      "type": "place",
+      "asset": "sky",
+      "seed": 4329,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "zenith": 1526616,
+          "haze": 15184977,
+          "cx": 31,
+          "cy": 17,
+          "sun": 104,
+          "sunColor": 16768375,
+          "glow": 27
+        }
+      }
+    },
+    {
+      "id": "go-clouds",
+      "type": "place",
+      "asset": "clouds",
+      "seed": 4366,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "count": 4,
+          "altitude": 38,
+          "white": 16238689,
+          "shadow": 10637622
+        }
+      }
+    },
+    {
+      "id": "go-hills",
+      "type": "place",
+      "asset": "hills",
+      "seed": 4403,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "near": 13264697,
+          "far": 7492697,
+          "ridge": 40,
+          "roll": 86
+        }
+      }
+    },
+    {
+      "id": "go-meadow",
+      "type": "place",
+      "asset": "meadow",
+      "seed": 4440,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "deep": 1911346,
+          "base": 7166238,
+          "light": 16366121,
+          "horizon": 47
+        }
+      }
+    },
+    {
+      "id": "go-tree-0",
+      "type": "place",
+      "asset": "orchard-tree",
+      "seed": 4477,
+      "at": {
+        "x": 330,
+        "y": 640,
+        "scale": 112,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "width": 203,
+          "height": 606,
+          "b": 15247661,
+          "a": 9451536,
+          "gild": 74,
+          "weight": 21,
+          "leaf": 9,
+          "density": 62,
+          "coils": 24,
+          "loopSize": 32,
+          "thread": 16768643
+        },
+        "mods": {
+          "spirals": true
+        }
+      }
+    },
+    {
+      "id": "go-tree-1",
+      "type": "place",
+      "asset": "orchard-tree",
+      "seed": 4514,
+      "at": {
+        "x": 560,
+        "y": 610,
+        "scale": 96,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "width": 203,
+          "height": 606,
+          "b": 15247661,
+          "a": 9451536,
+          "gild": 74,
+          "weight": 21,
+          "leaf": 9,
+          "density": 62,
+          "coils": 24,
+          "loopSize": 32,
+          "thread": 16768643
+        },
+        "mods": {
+          "spirals": true
+        }
+      }
+    },
+    {
+      "id": "go-tree-2",
+      "type": "place",
+      "asset": "orchard-tree",
+      "seed": 4551,
+      "at": {
+        "x": 820,
+        "y": 650,
+        "scale": 118,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "width": 203,
+          "height": 606,
+          "b": 15247661,
+          "a": 9451536,
+          "gild": 74,
+          "weight": 21,
+          "leaf": 9,
+          "density": 62,
+          "coils": 24,
+          "loopSize": 32,
+          "thread": 16768643
+        },
+        "mods": {
+          "spirals": true
+        }
+      }
+    },
+    {
+      "id": "go-tree-3",
+      "type": "place",
+      "asset": "orchard-tree",
+      "seed": 4588,
+      "at": {
+        "x": 1050,
+        "y": 600,
+        "scale": 92,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "width": 203,
+          "height": 606,
+          "b": 15247661,
+          "a": 9451536,
+          "gild": 74,
+          "weight": 21,
+          "leaf": 9,
+          "density": 62,
+          "coils": 24,
+          "loopSize": 32,
+          "thread": 16768643
+        },
+        "mods": {
+          "spirals": true
+        }
+      }
+    },
+    {
+      "id": "go-tree-4",
+      "type": "place",
+      "asset": "orchard-tree",
+      "seed": 4625,
+      "at": {
+        "x": 1260,
+        "y": 630,
+        "scale": 104,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "width": 203,
+          "height": 606,
+          "b": 15247661,
+          "a": 9451536,
+          "gild": 74,
+          "weight": 21,
+          "leaf": 9,
+          "density": 62,
+          "coils": 24,
+          "loopSize": 32,
+          "thread": 16768643
+        },
+        "mods": {
+          "spirals": true
+        }
+      }
+    },
+    {
+      "id": "go-haze",
+      "type": "place",
+      "asset": "wildflower-haze",
+      "seed": 4662,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "start": 48,
+          "blue": 2331800,
+          "red": 16414243
+        }
+      }
+    },
+    {
+      "id": "go-field",
+      "type": "place",
+      "asset": "daisy-field",
+      "seed": 4699,
+      "at": {
+        "x": 0,
+        "y": 640,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {},
+      "name": "Golden blooms"
+    },
+    {
+      "id": "go-grass",
+      "type": "place",
+      "asset": "grasses",
+      "seed": 4736,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "light": 15249698,
+          "grass": 7430436,
+          "deep": 2175798
+        }
+      }
+    },
+    {
+      "id": "go-starlings",
+      "type": "place",
+      "asset": "starlings",
+      "seed": 4773,
+      "at": {
+        "x": 520,
+        "y": 170,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "count": 61,
+          "size": 70,
+          "height": 160
+        }
+      }
+    }
+  ],
+  "tracks": []
+}

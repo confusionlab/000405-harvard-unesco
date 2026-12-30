@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "daisy-field",
+  "name": "Daisy field",
+  "category": "Fields",
+  "kind": "group",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": [
+    {
+      "id": "s-daisies",
+      "type": "spread",
+      "name": "Daisies",
+      "seed": 5353,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "p": {
+        "w": 1500,
+        "h": 420,
+        "count": 150,
+        "spacing": 80,
+        "far": 26,
+        "near": 115,
+        "bunch": 40,
+        "vary": 22,
+        "clump": 60,
+        "turn": 0
+      },
+      "mix": [
+        {
+          "asset": "daisy",
+          "weight": 4,
+          "over": {}
+        },
+        {
+          "asset": "golden-bloom",
+          "weight": 1,
+          "over": {}
+        },
+        {
+          "asset": "cornflower",
+          "weight": 1,
+          "over": {}
+        }
+      ]
+    }
+  ]
+}

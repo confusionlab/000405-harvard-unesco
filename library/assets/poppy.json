@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "poppy",
+  "name": "Poppy",
+  "category": "Flowers",
+  "kind": "flower",
+  "params": {
+    "p": {
+      "form": 0,
+      "radius": 33
+    },
+    "mods": {}
+  },
+  "children": []
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "poplar",
+  "name": "Poplar",
+  "category": "Trees",
+  "kind": "grove-tree",
+  "params": {
+    "p": {
+      "species": 2,
+      "a": 15314214,
+      "height": 490,
+      "width": 116,
+      "weight": 8
+    },
+    "mods": {}
+  },
+  "children": []
+}

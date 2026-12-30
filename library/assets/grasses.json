@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "grasses",
+  "name": "Wild grasses",
+  "category": "Plants",
+  "kind": "grass",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

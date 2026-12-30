@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "study-orbits",
+  "name": "Gravity and orbits",
+  "aspect": 1.5,
+  "background": 724250,
+  "duration": 12,
+  "fps": 30,
+  "loop": true,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "or-galaxy",
+      "type": "place",
+      "asset": "galaxy",
+      "seed": 6734,
+      "at": {
+        "x": 750,
+        "y": 500,
+        "scale": 115,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t-or-galaxy-p-speed",
+      "target": "or-galaxy",
+      "key": "p:speed",
+      "keys": [
+        {
+          "t": 0,
+          "v": 100,
+          "ease": "smooth"
+        },
+        {
+          "t": 5,
+          "v": 70,
+          "ease": "smooth"
+        },
+        {
+          "t": 12,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    }
+  ]
+}

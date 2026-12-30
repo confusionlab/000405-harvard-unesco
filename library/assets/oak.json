@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "oak",
+  "name": "Oak",
+  "category": "Trees",
+  "kind": "grove-tree",
+  "params": {
+    "p": {
+      "species": 1,
+      "a": 8753461,
+      "height": 435,
+      "width": 113,
+      "weight": 14
+    },
+    "mods": {}
+  },
+  "children": []
+}

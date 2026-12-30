@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "golden-bloom",
+  "name": "Golden bloom",
+  "category": "Flowers",
+  "kind": "flower",
+  "params": {
+    "p": {
+      "form": 2,
+      "radius": 26,
+      "petals": 14,
+      "light": 16769658,
+      "base": 15903004,
+      "ink": 7027218,
+      "height": 210
+    },
+    "mods": {}
+  },
+  "children": []
+}

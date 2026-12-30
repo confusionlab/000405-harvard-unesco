@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "starlings",
+  "name": "Starlings",
+  "category": "Animals",
+  "kind": "starlings",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

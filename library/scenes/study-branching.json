@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "id": "study-branching",
+  "name": "Branching",
+  "aspect": 1.5,
+  "background": 15985366,
+  "duration": 12,
+  "fps": 30,
+  "loop": false,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "br-sky",
+      "type": "place",
+      "asset": "sky",
+      "seed": 5587,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "br-hills",
+      "type": "place",
+      "asset": "hills",
+      "seed": 5624,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "br-meadow",
+      "type": "place",
+      "asset": "meadow",
+      "seed": 5661,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "br-tree",
+      "type": "place",
+      "asset": "branching-tree",
+      "seed": 5698,
+      "at": {
+        "x": 860,
+        "y": 900,
+        "scale": 120,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "green": 4156970,
+          "green2": 10135610
+        }
+      }
+    },
+    {
+      "id": "br-grass",
+      "type": "place",
+      "asset": "grasses",
+      "seed": 5735,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t-br-tree-p-growth",
+      "target": "br-tree",
+      "key": "p:growth",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "t": 8,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "id": "t-br-tree-p-angle",
+      "target": "br-tree",
+      "key": "p:angle",
+      "keys": [
+        {
+          "t": 8,
+          "v": 26,
+          "ease": "smooth"
+        },
+        {
+          "t": 12,
+          "v": 34,
+          "ease": "smooth"
+        }
+      ]
+    }
+  ]
+}

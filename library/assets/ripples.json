@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "ripples",
+  "name": "Raindrop ripples",
+  "category": "Water",
+  "kind": "ripples",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

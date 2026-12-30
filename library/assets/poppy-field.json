@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "poppy-field",
+  "name": "Poppy field",
+  "category": "Fields",
+  "kind": "group",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": [
+    {
+      "id": "s-poppies",
+      "type": "spread",
+      "name": "Poppies with a few daisies",
+      "seed": 5300,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "p": {
+        "w": 1500,
+        "h": 420,
+        "count": 130,
+        "spacing": 80,
+        "far": 26,
+        "near": 115,
+        "bunch": 40,
+        "vary": 22,
+        "clump": 45,
+        "turn": 0
+      },
+      "mix": [
+        {
+          "asset": "poppy",
+          "weight": 4,
+          "over": {}
+        },
+        {
+          "asset": "daisy",
+          "weight": 1,
+          "over": {}
+        },
+        {
+          "asset": "cornflower",
+          "weight": 1,
+          "over": {}
+        }
+      ]
+    }
+  ]
+}

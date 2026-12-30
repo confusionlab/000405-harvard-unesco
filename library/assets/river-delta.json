@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "river-delta",
+  "name": "River delta",
+  "category": "Land and sky",
+  "kind": "river-delta",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

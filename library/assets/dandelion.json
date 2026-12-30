@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "dandelion",
+  "name": "Dandelion",
+  "category": "Flowers",
+  "kind": "dandelion",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

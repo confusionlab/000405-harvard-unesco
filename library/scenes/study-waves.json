@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "study-waves",
+  "name": "Waves",
+  "aspect": 1.5,
+  "background": 1915717,
+  "duration": 12,
+  "fps": 30,
+  "loop": true,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "wa-pond",
+      "type": "place",
+      "asset": "ripples",
+      "seed": 6512,
+      "at": {
+        "x": 750,
+        "y": 520,
+        "scale": 165,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t-wa-pond-p-wavelength",
+      "target": "wa-pond",
+      "key": "p:wavelength",
+      "keys": [
+        {
+          "t": 0,
+          "v": 30,
+          "ease": "smooth"
+        },
+        {
+          "t": 6,
+          "v": 56,
+          "ease": "smooth"
+        },
+        {
+          "t": 12,
+          "v": 30,
+          "ease": "smooth"
+        }
+      ]
+    }
+  ]
+}

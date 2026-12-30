@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "flock-and-flowers",
+  "name": "Flock & Flowers",
+  "aspect": 1.5,
+  "background": null,
+  "duration": 12,
+  "fps": 30,
+  "loop": true,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "ff-field",
+      "type": "place",
+      "asset": "wildflower-field",
+      "seed": 5513,
+      "at": {
+        "x": 0,
+        "y": 560,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ff-starlings",
+      "type": "place",
+      "asset": "starlings",
+      "seed": 5550,
+      "at": {
+        "x": 760,
+        "y": 360,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "count": 140
+        }
+      }
+    }
+  ],
+  "tracks": []
+}

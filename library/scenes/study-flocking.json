@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "id": "study-flocking",
+  "name": "Flocking",
+  "aspect": 1.5,
+  "background": 15985366,
+  "duration": 12,
+  "fps": 30,
+  "loop": true,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "fl-sky",
+      "type": "place",
+      "asset": "sky",
+      "seed": 5772,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "fl-clouds",
+      "type": "place",
+      "asset": "clouds",
+      "seed": 5809,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "fl-hills",
+      "type": "place",
+      "asset": "hills",
+      "seed": 5846,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "fl-meadow",
+      "type": "place",
+      "asset": "meadow",
+      "seed": 5883,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "fl-field",
+      "type": "place",
+      "asset": "wildflower-field",
+      "seed": 5920,
+      "at": {
+        "x": 0,
+        "y": 600,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "fl-starlings",
+      "type": "place",
+      "asset": "starlings",
+      "seed": 5957,
+      "at": {
+        "x": 760,
+        "y": 190,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "count": 160
+        }
+      }
+    },
+    {
+      "id": "fl-grass",
+      "type": "place",
+      "asset": "grasses",
+      "seed": 5994,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t-fl-starlings-p-cohesion",
+      "target": "fl-starlings",
+      "key": "p:cohesion",
+      "keys": [
+        {
+          "t": 0,
+          "v": 10,
+          "ease": "smooth"
+        },
+        {
+          "t": 6,
+          "v": 85,
+          "ease": "smooth"
+        },
+        {
+          "t": 12,
+          "v": 10,
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "id": "t-fl-starlings-p-alignment",
+      "target": "fl-starlings",
+      "key": "p:alignment",
+      "keys": [
+        {
+          "t": 0,
+          "v": 15,
+          "ease": "smooth"
+        },
+        {
+          "t": 6,
+          "v": 80,
+          "ease": "smooth"
+        },
+        {
+          "t": 12,
+          "v": 15,
+          "ease": "smooth"
+        }
+      ]
+    }
+  ]
+}

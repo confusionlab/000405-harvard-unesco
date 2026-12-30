@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "id": "study-golden-angle",
+  "name": "Golden angle",
+  "aspect": 1.5,
+  "background": 15985366,
+  "duration": 12,
+  "fps": 30,
+  "loop": true,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "ga-sky",
+      "type": "place",
+      "asset": "sky",
+      "seed": 6216,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ga-hills",
+      "type": "place",
+      "asset": "hills",
+      "seed": 6253,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ga-meadow",
+      "type": "place",
+      "asset": "meadow",
+      "seed": 6290,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ga-left",
+      "type": "place",
+      "asset": "sunflower",
+      "seed": 6327,
+      "at": {
+        "x": 440,
+        "y": 960,
+        "scale": 88,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {},
+      "name": "At 137.5°"
+    },
+    {
+      "id": "ga-right",
+      "type": "place",
+      "asset": "sunflower",
+      "seed": 6364,
+      "at": {
+        "x": 1070,
+        "y": 960,
+        "scale": 88,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {},
+      "name": "Drifting"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t-ga-right-p-angle",
+      "target": "ga-right",
+      "key": "p:angle",
+      "keys": [
+        {
+          "t": 0,
+          "v": 137.508,
+          "ease": "smooth"
+        },
+        {
+          "t": 2,
+          "v": 137.508,
+          "ease": "smooth"
+        },
+        {
+          "t": 6,
+          "v": 135,
+          "ease": "smooth"
+        },
+        {
+          "t": 8,
+          "v": 135,
+          "ease": "smooth"
+        },
+        {
+          "t": 11,
+          "v": 137.508,
+          "ease": "smooth"
+        }
+      ]
+    }
+  ]
+}

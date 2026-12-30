@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "sunflower",
+  "name": "Sunflower",
+  "category": "Flowers",
+  "kind": "sunflower",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

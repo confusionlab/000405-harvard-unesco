@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "id": "poppy-meadow",
+  "name": "Poppy Meadow",
+  "aspect": 1.5,
+  "background": 15985366,
+  "duration": 12,
+  "fps": 30,
+  "loop": true,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "pm-sky",
+      "seed": 3885,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "sky",
+      "over": {}
+    },
+    {
+      "id": "pm-clouds",
+      "seed": 3922,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "clouds",
+      "over": {}
+    },
+    {
+      "id": "pm-hills",
+      "seed": 3959,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "hills",
+      "over": {}
+    },
+    {
+      "id": "pm-meadow",
+      "seed": 3996,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "meadow",
+      "over": {}
+    },
+    {
+      "id": "pm-fence",
+      "seed": 4033,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "fence",
+      "over": {}
+    },
+    {
+      "id": "pm-cottage",
+      "seed": 4070,
+      "at": {
+        "x": 400,
+        "y": 412,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "cottage",
+      "over": {}
+    },
+    {
+      "id": "pm-tree",
+      "seed": 4107,
+      "at": {
+        "x": 1215,
+        "y": 404,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "orchard-tree",
+      "over": {}
+    },
+    {
+      "id": "pm-haze",
+      "seed": 4144,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "wildflower-haze",
+      "over": {}
+    },
+    {
+      "id": "pm-field",
+      "seed": 4181,
+      "at": {
+        "x": 0,
+        "y": 600,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "poppy-field",
+      "over": {}
+    },
+    {
+      "id": "pm-fox",
+      "seed": 4218,
+      "at": {
+        "x": 980,
+        "y": 770,
+        "scale": 90,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "fox",
+      "over": {}
+    },
+    {
+      "id": "pm-grass",
+      "seed": 4255,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "grasses",
+      "over": {}
+    },
+    {
+      "id": "pm-starlings",
+      "seed": 4292,
+      "at": {
+        "x": 760,
+        "y": 300,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "type": "place",
+      "asset": "starlings",
+      "over": {
+        "p": {
+          "count": 110,
+          "size": 92
+        }
+      }
+    }
+  ],
+  "tracks": []
+}

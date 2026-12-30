@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "study-erosion",
+  "name": "Erosion",
+  "aspect": 1.5,
+  "background": 15327951,
+  "duration": 12,
+  "fps": 30,
+  "loop": false,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "er-delta",
+      "type": "place",
+      "asset": "river-delta",
+      "seed": 6771,
+      "at": {
+        "x": 750,
+        "y": 500,
+        "scale": 150,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t-er-delta-p-time",
+      "target": "er-delta",
+      "key": "p:time",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "t": 11,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    }
+  ]
+}

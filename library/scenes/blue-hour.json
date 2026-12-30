@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "id": "blue-hour",
+  "name": "Blue Hour",
+  "aspect": 1.5,
+  "background": 15985366,
+  "duration": 12,
+  "fps": 30,
+  "loop": true,
+  "seed": 8392,
+  "engine": {
+    "p": {
+      "lightColor": 13227263,
+      "shadowColor": 1909064,
+      "warmth": 30
+    }
+  },
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "bh-sky",
+      "type": "place",
+      "asset": "sky",
+      "seed": 4810,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "zenith": 1185843,
+          "haze": 12426656,
+          "sunColor": 16772551,
+          "cx": 64,
+          "cy": 14,
+          "sun": 51,
+          "glow": 16
+        }
+      }
+    },
+    {
+      "id": "bh-clouds",
+      "type": "place",
+      "asset": "clouds",
+      "seed": 4847,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "white": 11178145,
+          "shadow": 3490914,
+          "count": 7,
+          "altitude": 27
+        }
+      }
+    },
+    {
+      "id": "bh-hills",
+      "type": "place",
+      "asset": "hills",
+      "seed": 4884,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "far": 6444929,
+          "near": 3425375,
+          "dark": 1122873
+        }
+      }
+    },
+    {
+      "id": "bh-meadow",
+      "type": "place",
+      "asset": "meadow",
+      "seed": 4921,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "base": 3690612,
+          "light": 6584474,
+          "deep": 1515570
+        }
+      }
+    },
+    {
+      "id": "bh-cottage",
+      "type": "place",
+      "asset": "cottage",
+      "seed": 4958,
+      "at": {
+        "x": 560,
+        "y": 430,
+        "scale": 70,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "roof": 2369080,
+          "wall": 14141622,
+          "glass": 16763477
+        }
+      }
+    },
+    {
+      "id": "bh-tree",
+      "type": "place",
+      "asset": "oak",
+      "seed": 4995,
+      "at": {
+        "x": 1290,
+        "y": 420,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "a": 2372683,
+          "b": 4543352
+        }
+      }
+    },
+    {
+      "id": "bh-haze",
+      "type": "place",
+      "asset": "wildflower-haze",
+      "seed": 5032,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "blue": 7958977,
+          "red": 10973590,
+          "white": 15123416,
+          "yellow": 16759382
+        }
+      }
+    },
+    {
+      "id": "bh-field",
+      "type": "place",
+      "asset": "daisy-field",
+      "seed": 5069,
+      "at": {
+        "x": 0,
+        "y": 620,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "bh-grass",
+      "type": "place",
+      "asset": "grasses",
+      "seed": 5106,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "light": 8234158,
+          "grass": 2705751,
+          "deep": 1973816
+        }
+      }
+    },
+    {
+      "id": "bh-starlings",
+      "type": "place",
+      "asset": "starlings",
+      "seed": 5143,
+      "at": {
+        "x": 520,
+        "y": 210,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "count": 170,
+          "size": 60,
+          "dark": 1118241
+        }
+      }
+    }
+  ],
+  "tracks": []
+}

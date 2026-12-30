@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "fir",
+  "name": "Fir",
+  "category": "Trees",
+  "kind": "grove-tree",
+  "params": {
+    "p": {
+      "species": 3,
+      "a": 2646356,
+      "height": 490,
+      "width": 145,
+      "weight": 8
+    },
+    "mods": {}
+  },
+  "children": []
+}

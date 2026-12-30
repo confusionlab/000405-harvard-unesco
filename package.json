@@ -1,27 +1,26 @@
 {
-  "name": "fieldwork",
+  "name": "harvard-unesco-editor",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/standalone.mjs",
-    "preview": "vite preview",
-    "test": "node --experimental-strip-types --test test/*.test.ts",
-    "test:studio": "node test/studio.mjs",
-    "studies": "node test/look.mjs",
-    "format": "prettier --write src scripts test",
-    "test:flowers": "node test/flowers.mjs",
-    "test:views": "node test/views.mjs"
+    "dev": "node server/main.ts",
+    "start": "node server/main.ts",
+    "test": "node --test test/*.test.ts",
+    "check": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.node.json && vite build --outDir node_modules/.check-build --emptyOutDir",
+    "seed": "node scripts/seed.ts",
+    "format": "prettier --write src server scripts test"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
+    "ffmpeg-static": "^5.3.0",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
@@ -29,5 +28,8 @@
     "prettier": "^3.10.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true
   }
 }

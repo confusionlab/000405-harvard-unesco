@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "id": "study-entropy",
+  "name": "Entropy",
+  "aspect": 1.5,
+  "background": 15985366,
+  "duration": 12,
+  "fps": 30,
+  "loop": false,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "en-sky",
+      "type": "place",
+      "asset": "sky",
+      "seed": 6031,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "en-hills",
+      "type": "place",
+      "asset": "hills",
+      "seed": 6068,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "en-meadow",
+      "type": "place",
+      "asset": "meadow",
+      "seed": 6105,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "en-dandelion",
+      "type": "place",
+      "asset": "dandelion",
+      "seed": 6142,
+      "at": {
+        "x": 620,
+        "y": 900,
+        "scale": 140,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "en-grass",
+      "type": "place",
+      "asset": "grasses",
+      "seed": 6179,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t-en-dandelion-p-time",
+      "target": "en-dandelion",
+      "key": "p:time",
+      "keys": [
+        {
+          "t": 1,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "t": 11,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "sky",
+  "name": "Summer sky",
+  "category": "Land and sky",
+  "kind": "sky",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

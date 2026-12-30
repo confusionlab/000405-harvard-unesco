@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "id": "study-spiral",
+  "name": "Spiral growth",
+  "aspect": 1.5,
+  "background": 15196363,
+  "duration": 12,
+  "fps": 30,
+  "loop": false,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "sp-a",
+      "type": "place",
+      "asset": "fern",
+      "seed": 6401,
+      "at": {
+        "x": 430,
+        "y": 930,
+        "scale": 210,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "sp-b",
+      "type": "place",
+      "asset": "fern",
+      "seed": 6438,
+      "at": {
+        "x": 850,
+        "y": 940,
+        "scale": 175,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 1
+      },
+      "over": {}
+    },
+    {
+      "id": "sp-c",
+      "type": "place",
+      "asset": "fern",
+      "seed": 6475,
+      "at": {
+        "x": 1200,
+        "y": 950,
+        "scale": 140,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t-sp-a-p-unfurl",
+      "target": "sp-a",
+      "key": "p:unfurl",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "t": 8,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "id": "t-sp-b-p-unfurl",
+      "target": "sp-b",
+      "key": "p:unfurl",
+      "keys": [
+        {
+          "t": 1.5,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "t": 9.5,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "id": "t-sp-c-p-unfurl",
+      "target": "sp-c",
+      "key": "p:unfurl",
+      "keys": [
+        {
+          "t": 3,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "t": 11,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    }
+  ]
+}

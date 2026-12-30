@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "id": "study-crystals",
+  "name": "Crystals",
+  "aspect": 1.5,
+  "background": 1450554,
+  "duration": 12,
+  "fps": 30,
+  "loop": false,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "cr-plate",
+      "type": "place",
+      "asset": "snowflake",
+      "seed": 6956,
+      "at": {
+        "x": 330,
+        "y": 520,
+        "scale": 70,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "temp": -2,
+          "humid": 30
+        }
+      },
+      "name": "−2 °C"
+    },
+    {
+      "id": "cr-needle",
+      "type": "place",
+      "asset": "snowflake",
+      "seed": 6993,
+      "at": {
+        "x": 760,
+        "y": 470,
+        "scale": 80,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "temp": -6,
+          "humid": 60
+        }
+      },
+      "name": "−6 °C"
+    },
+    {
+      "id": "cr-star",
+      "type": "place",
+      "asset": "snowflake",
+      "seed": 7030,
+      "at": {
+        "x": 1180,
+        "y": 540,
+        "scale": 85,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "temp": -15,
+          "humid": 75
+        }
+      },
+      "name": "−15 °C"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t-cr-plate-p-growth",
+      "target": "cr-plate",
+      "key": "p:growth",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "t": 10,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "id": "t-cr-needle-p-growth",
+      "target": "cr-needle",
+      "key": "p:growth",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "t": 10,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "id": "t-cr-star-p-growth",
+      "target": "cr-star",
+      "key": "p:growth",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "t": 10,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    }
+  ]
+}

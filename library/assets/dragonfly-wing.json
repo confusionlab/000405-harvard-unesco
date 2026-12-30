@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "dragonfly-wing",
+  "name": "Dragonfly wing",
+  "category": "Animals",
+  "kind": "dragonfly-wing",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

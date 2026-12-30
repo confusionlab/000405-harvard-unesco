@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "fox",
+  "name": "Fox",
+  "category": "Animals",
+  "kind": "fox",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

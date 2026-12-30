@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "id": "five-tree-forms",
+  "name": "Five tree forms",
+  "aspect": 1.7777777777777777,
+  "background": 15985366,
+  "duration": 12,
+  "fps": 30,
+  "loop": true,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "ft-sky",
+      "type": "place",
+      "asset": "sky",
+      "seed": 5180,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ft-clouds",
+      "type": "place",
+      "asset": "clouds",
+      "seed": 5217,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ft-hills",
+      "type": "place",
+      "asset": "hills",
+      "seed": 5254,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ft-meadow",
+      "type": "place",
+      "asset": "meadow",
+      "seed": 5291,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ft-orchard-tree",
+      "type": "place",
+      "asset": "orchard-tree",
+      "seed": 5328,
+      "at": {
+        "x": 210,
+        "y": 780,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ft-oak",
+      "type": "place",
+      "asset": "oak",
+      "seed": 5365,
+      "at": {
+        "x": 560,
+        "y": 700,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ft-poplar",
+      "type": "place",
+      "asset": "poplar",
+      "seed": 5402,
+      "at": {
+        "x": 900,
+        "y": 620,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ft-fir",
+      "type": "place",
+      "asset": "fir",
+      "seed": 5439,
+      "at": {
+        "x": 1210,
+        "y": 560,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "ft-weeping-willow",
+      "type": "place",
+      "asset": "weeping-willow",
+      "seed": 5476,
+      "at": {
+        "x": 1580,
+        "y": 520,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    }
+  ],
+  "tracks": []
+}

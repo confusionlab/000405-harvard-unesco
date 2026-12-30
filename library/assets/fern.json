@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "fern",
+  "name": "Fern",
+  "category": "Plants",
+  "kind": "fern",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

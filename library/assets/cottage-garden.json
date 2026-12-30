@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "cottage-garden",
+  "name": "Cottage garden",
+  "category": "Buildings",
+  "kind": "group",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": [
+    {
+      "id": "g-cottage",
+      "type": "place",
+      "asset": "cottage",
+      "seed": 3811,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "g-poppies",
+      "type": "spread",
+      "name": "Garden poppies",
+      "seed": 5512,
+      "at": {
+        "x": -260,
+        "y": 18,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "p": {
+        "w": 520,
+        "h": 90,
+        "count": 34,
+        "spacing": 70,
+        "far": 34,
+        "near": 48,
+        "bunch": 30,
+        "vary": 20,
+        "clump": 20,
+        "turn": 0
+      },
+      "mix": [
+        {
+          "asset": "poppy",
+          "weight": 3,
+          "over": {}
+        },
+        {
+          "asset": "golden-bloom",
+          "weight": 1,
+          "over": {}
+        }
+      ]
+    }
+  ]
+}

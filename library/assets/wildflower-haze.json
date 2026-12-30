@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "wildflower-haze",
+  "name": "Distant wildflowers",
+  "category": "Plants",
+  "kind": "wildflowers",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

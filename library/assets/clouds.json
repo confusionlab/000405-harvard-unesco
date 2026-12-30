@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "clouds",
+  "name": "Clouds",
+  "category": "Land and sky",
+  "kind": "clouds",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

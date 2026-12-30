@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "id": "study-cells",
+  "name": "Cells",
+  "aspect": 1.5,
+  "background": 14672852,
+  "duration": 12,
+  "fps": 30,
+  "loop": false,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "ce-fore",
+      "type": "place",
+      "asset": "dragonfly-wing",
+      "seed": 6808,
+      "at": {
+        "x": 800,
+        "y": 330,
+        "scale": 150,
+        "rotation": -7,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {},
+      "name": "Forewing"
+    },
+    {
+      "id": "ce-hind",
+      "type": "place",
+      "asset": "dragonfly-wing",
+      "seed": 6845,
+      "at": {
+        "x": 780,
+        "y": 690,
+        "scale": 145,
+        "rotation": 7,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "shape": 1,
+          "width": 24
+        }
+      },
+      "name": "Hindwing"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t-ce-fore-p-divide",
+      "target": "ce-fore",
+      "key": "p:divide",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "t": 10,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "id": "t-ce-hind-p-divide",
+      "target": "ce-hind",
+      "key": "p:divide",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "t": 10,
+          "v": 100,
+          "ease": "smooth"
+        }
+      ]
+    }
+  ]
+}

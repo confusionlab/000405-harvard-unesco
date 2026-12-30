@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "fireflies",
+  "name": "Fireflies",
+  "category": "Animals",
+  "kind": "fireflies",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

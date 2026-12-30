@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "meadow",
+  "name": "Meadow",
+  "category": "Land and sky",
+  "kind": "meadow",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

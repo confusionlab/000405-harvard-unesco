@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "cornflower",
+  "name": "Cornflower",
+  "category": "Flowers",
+  "kind": "flower",
+  "params": {
+    "p": {
+      "form": 3,
+      "radius": 15,
+      "petals": 9,
+      "light": 11254264,
+      "base": 4283810,
+      "ink": 2369092,
+      "height": 170
+    },
+    "mods": {}
+  },
+  "children": []
+}

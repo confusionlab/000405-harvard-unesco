@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "galaxy",
+  "name": "Spiral galaxy",
+  "category": "Space",
+  "kind": "galaxy",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

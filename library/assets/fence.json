@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "fence",
+  "name": "Fence",
+  "category": "Buildings",
+  "kind": "fence",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

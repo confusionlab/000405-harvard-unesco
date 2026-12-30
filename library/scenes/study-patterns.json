@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "study-patterns",
+  "name": "Animal patterns",
+  "aspect": 1.5,
+  "background": 3104107,
+  "duration": 12,
+  "fps": 30,
+  "loop": false,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "pa-spots",
+      "type": "place",
+      "asset": "patterned-fish",
+      "seed": 6882,
+      "at": {
+        "x": 560,
+        "y": 330,
+        "scale": 110,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "formed": 0,
+          "speed": 120,
+          "stripes": 10
+        }
+      },
+      "name": "Spots"
+    },
+    {
+      "id": "pa-stripes",
+      "type": "place",
+      "asset": "patterned-fish",
+      "seed": 6919,
+      "at": {
+        "x": 940,
+        "y": 700,
+        "scale": 110,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 1
+      },
+      "over": {
+        "p": {
+          "formed": 0,
+          "speed": 120,
+          "stripes": 75,
+          "base": 14275264,
+          "mark": 2827571
+        }
+      },
+      "name": "Stripes"
+    }
+  ],
+  "tracks": []
+}

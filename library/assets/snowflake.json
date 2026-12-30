@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "snowflake",
+  "name": "Snowflake",
+  "category": "Water",
+  "kind": "snowflake",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

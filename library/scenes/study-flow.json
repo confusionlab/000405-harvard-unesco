@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "id": "study-flow",
+  "name": "Flow and turbulence",
+  "aspect": 1.5,
+  "background": 15985366,
+  "duration": 12,
+  "fps": 30,
+  "loop": true,
+  "seed": 2841,
+  "engine": {
+    "p": {
+      "lightColor": 13227263,
+      "shadowColor": 1909064
+    }
+  },
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "fw-sky",
+      "type": "place",
+      "asset": "swirling-sky",
+      "seed": 6549,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {}
+    },
+    {
+      "id": "fw-hills",
+      "type": "place",
+      "asset": "hills",
+      "seed": 6586,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "far": 4872838,
+          "near": 3099228
+        }
+      }
+    },
+    {
+      "id": "fw-meadow",
+      "type": "place",
+      "asset": "meadow",
+      "seed": 6623,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "base": 3428458,
+          "light": 6125716,
+          "deep": 1450030
+        }
+      }
+    },
+    {
+      "id": "fw-cottage",
+      "type": "place",
+      "asset": "cottage",
+      "seed": 6660,
+      "at": {
+        "x": 960,
+        "y": 540,
+        "scale": 60,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "roof": 2369080,
+          "wall": 14141622,
+          "glass": 16763477
+        }
+      }
+    },
+    {
+      "id": "fw-grass",
+      "type": "place",
+      "asset": "grasses",
+      "seed": 6697,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "light": 8234158,
+          "grass": 2705751,
+          "deep": 1973816
+        }
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t-fw-sky-p-strength",
+      "target": "fw-sky",
+      "key": "p:strength",
+      "keys": [
+        {
+          "t": 0,
+          "v": 25,
+          "ease": "smooth"
+        },
+        {
+          "t": 6,
+          "v": 95,
+          "ease": "smooth"
+        },
+        {
+          "t": 12,
+          "v": 25,
+          "ease": "smooth"
+        }
+      ]
+    }
+  ]
+}

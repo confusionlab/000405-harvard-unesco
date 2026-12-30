@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "branching-tree",
+  "name": "Branching tree",
+  "category": "Trees",
+  "kind": "branching-tree",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

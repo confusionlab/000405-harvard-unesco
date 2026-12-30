@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "daisy",
+  "name": "Daisy",
+  "category": "Flowers",
+  "kind": "flower",
+  "params": {
+    "p": {
+      "form": 1,
+      "radius": 21,
+      "petals": 13,
+      "light": 16776690,
+      "base": 16773067,
+      "ink": 14189070,
+      "height": 150
+    },
+    "mods": {}
+  },
+  "children": []
+}

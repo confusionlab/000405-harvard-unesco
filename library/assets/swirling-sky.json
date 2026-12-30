@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "swirling-sky",
+  "name": "Swirling sky",
+  "category": "Land and sky",
+  "kind": "swirling-sky",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

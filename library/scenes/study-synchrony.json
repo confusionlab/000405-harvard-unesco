@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "id": "study-synchrony",
+  "name": "Synchrony",
+  "aspect": 1.5,
+  "background": 856866,
+  "duration": 16,
+  "fps": 30,
+  "loop": false,
+  "seed": 2841,
+  "engine": {},
+  "motion": {
+    "p": {
+      "strength": 48,
+      "gusts": 5,
+      "wave": 270
+    },
+    "mods": {
+      "wind": true
+    }
+  },
+  "children": [
+    {
+      "id": "sy-meadow",
+      "type": "place",
+      "asset": "meadow",
+      "seed": 7067,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "base": 1845804,
+          "light": 2900032,
+          "deep": 725012,
+          "horizon": 55
+        },
+        "mods": {
+          "flecks": false
+        }
+      }
+    },
+    {
+      "id": "sy-flies",
+      "type": "place",
+      "asset": "fireflies",
+      "seed": 7104,
+      "at": {
+        "x": 750,
+        "y": 440,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "count": 90,
+          "w": 1300,
+          "h": 380,
+          "size": 10,
+          "halo": 85
+        }
+      }
+    },
+    {
+      "id": "sy-grass",
+      "type": "place",
+      "asset": "grasses",
+      "seed": 7141,
+      "at": {
+        "x": 0,
+        "y": 0,
+        "scale": 100,
+        "rotation": 0,
+        "opacity": 100,
+        "mirror": 0
+      },
+      "over": {
+        "p": {
+          "light": 3824204,
+          "grass": 1848104,
+          "deep": 527376,
+          "start": 80
+        },
+        "mods": {
+          "seeds": false
+        }
+      }
+    }
+  ],
+  "tracks": []
+}

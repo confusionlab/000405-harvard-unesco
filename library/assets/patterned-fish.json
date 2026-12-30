@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "patterned-fish",
+  "name": "Patterned fish",
+  "category": "Animals",
+  "kind": "patterned-fish",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}

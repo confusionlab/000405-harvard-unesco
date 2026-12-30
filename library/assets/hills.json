@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "hills",
+  "name": "Rolling hills",
+  "category": "Land and sky",
+  "kind": "hills",
+  "params": {
+    "p": {},
+    "mods": {}
+  },
+  "children": []
+}
